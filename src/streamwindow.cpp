@@ -26,6 +26,7 @@ const bool   DEF_SMOOTH = false;
 
 StreamWindow::StreamWindow(bool top, QWindow *parent) :
     QWindow(parent),
+    m_backingStore(new QBackingStore(this)),
     m_update_pending(false),
     b_size(320, 240),
     istop(top),
@@ -35,7 +36,6 @@ StreamWindow::StreamWindow(bool top, QWindow *parent) :
     create();
     if (istop) b_size.setWidth(400);
     updateSettings();
-    m_backingStore = new QBackingStore(this);
 }
 
 void StreamWindow::exposeEvent(QExposeEvent *)
@@ -100,7 +100,7 @@ void StreamWindow::updateSettings()
         scale = config.value(CFG_BSCALE, DEF_BSCALE).toDouble();
     setMaximumSize(b_size*scale);
     setMinimumSize(b_size*scale);
-    //resize(b_size*scale);
+    resize(b_size*scale);
     if (active && scale > 0)
         show();
     else
